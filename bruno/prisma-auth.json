@@ -1,0 +1,667 @@
+{
+  "version": "1",
+  "name": "prisma-auth",
+  "items": [
+    {
+      "type": "http-request",
+      "seq": 1,
+      "name": "GET skills SIN token (401)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/skills",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "none",
+          "awsv4": null,
+          "basic": null,
+          "bearer": null,
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 401",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 2,
+      "name": "POST login password mala (401)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/auth/login",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "basic",
+          "awsv4": null,
+          "basic": {
+            "username": "admin@prismafp.test",
+            "password": "mala"
+          },
+          "bearer": null,
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 401",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 3,
+      "name": "POST login usuario bloqueado (423)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/auth/login",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "basic",
+          "awsv4": null,
+          "basic": {
+            "username": "locked@prismafp.test",
+            "password": "Password123!"
+          },
+          "bearer": null,
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 423",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 4,
+      "name": "POST login coordinator (200, guarda token)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/auth/login",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "basic",
+          "awsv4": null,
+          "basic": {
+            "username": "coordinator@prismafp.test",
+            "password": "Password123!"
+          },
+          "bearer": null,
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": [
+            {
+              "name": "token",
+              "value": "res.body.token",
+              "enabled": true,
+              "local": false
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 5,
+      "name": "GET me con token",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/auth/me",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "bearer",
+          "awsv4": null,
+          "basic": null,
+          "bearer": {
+            "token": "{{token}}"
+          },
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 6,
+      "name": "GET skills CON token (200)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/skills",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "bearer",
+          "awsv4": null,
+          "basic": null,
+          "bearer": {
+            "token": "{{token}}"
+          },
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 7,
+      "name": "GET skills token roto (401)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/skills",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "bearer",
+          "awsv4": null,
+          "basic": null,
+          "bearer": {
+            "token": "{{token}}xx"
+          },
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 401",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 8,
+      "name": "POST register alumno nuevo (201, guarda token)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/auth/register",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "basic",
+          "awsv4": null,
+          "basic": {
+            "username": "nuevo@prismafp.test",
+            "password": "MiClaveSegura1"
+          },
+          "bearer": null,
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"firstName\": \"Nuevo\",\n  \"lastName\": \"Alumno\"\n}",
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": [
+            {
+              "name": "token",
+              "value": "res.body.token",
+              "enabled": true,
+              "local": false
+            }
+          ]
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 201",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 9,
+      "name": "POST register mismo email (409)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/auth/register",
+        "method": "POST",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "basic",
+          "awsv4": null,
+          "basic": {
+            "username": "nuevo@prismafp.test",
+            "password": "MiClaveSegura1"
+          },
+          "bearer": null,
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "json",
+          "json": "{\n  \"firstName\": \"Nuevo\",\n  \"lastName\": \"Alumno\"\n}",
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 409",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    },
+    {
+      "type": "http-request",
+      "seq": 10,
+      "name": "GET students con token del registro (200)",
+      "tags": [],
+      "request": {
+        "url": "{{baseUrl}}/students",
+        "method": "GET",
+        "headers": [],
+        "params": [],
+        "auth": {
+          "mode": "bearer",
+          "awsv4": null,
+          "basic": null,
+          "bearer": {
+            "token": "{{token}}"
+          },
+          "digest": null,
+          "ntlm": null,
+          "oauth2": null,
+          "wsse": null,
+          "apikey": null,
+          "akamaiEdgegrid": null
+        },
+        "body": {
+          "mode": "none",
+          "json": null,
+          "text": null,
+          "xml": null,
+          "sparql": null,
+          "formUrlEncoded": [],
+          "multipartForm": [],
+          "graphql": null,
+          "file": []
+        },
+        "script": {
+          "req": null,
+          "res": null
+        },
+        "vars": {
+          "req": [],
+          "res": []
+        },
+        "assertions": [
+          {
+            "name": "res.status",
+            "value": "eq 200",
+            "enabled": true
+          }
+        ],
+        "tests": null,
+        "docs": null
+      },
+      "settings": {
+        "encodeUrl": true,
+        "timeout": 0,
+        "followRedirects": true,
+        "maxRedirects": 5,
+        "forwardAuthorizationHeader": true
+      },
+      "examples": []
+    }
+  ],
+  "environments": [],
+  "root": {
+    "request": {
+      "vars": {
+        "req": [
+          {
+            "name": "baseUrl",
+            "value": "http://localhost:3000/api",
+            "enabled": true
+          }
+        ]
+      }
+    },
+    "docs": "Ejecuta la colección en orden (Run). Usa los usuarios del seeder (contraseña Password123!). El login guarda el token en la variable {{token}} y las peticiones siguientes lo envían como Bearer. Para repetir el registro, borra antes el usuario nuevo@prismafp.test."
+  },
+  "brunoConfig": {
+    "version": "1",
+    "name": "prisma-auth",
+    "type": "collection",
+    "ignore": [
+      "node_modules",
+      ".git"
+    ]
+  }
+}

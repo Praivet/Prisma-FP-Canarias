@@ -64,9 +64,10 @@ export class AuthController {
         res.status(400).json({ message: "firstName y lastName son obligatorios" });
         return;
       }
+      // Cambiar la longitud de la contraseña a la hora de registrarse y que como minimo sea 6 caracteres
 
-      if (String(password).length < 8) {
-        res.status(400).json({ message: "La contraseña debe tener al menos 8 caracteres" });
+      if (String(password).length < 6) {
+        res.status(400).json({ message: "La contraseña debe tener al menos 6 caracteres" });
         return;
       }
 
