@@ -260,40 +260,40 @@ HU-02: Users and roles (RBAC). HU-03: Authentication and session.
 
 HU-04: Student record.
 
-| Permission | ADMIN | COORDINATOR | TEACHER | STUDENT | EXAMINER |
-|------------|:-----:|:-----------:|:-------:|:-------:|:--------:|
-| `student:read` | ✅ | ✅¹ | ✅² | ✅³ | ✅ |
-| `student:create` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student:update` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student:delete` | ✅ | ❌ | ❌ | ❌ | ❌ |
-| `student-enrollment:read` | ✅ | ✅¹ | ✅² | ✅³ | ❌ |
-| `student-enrollment:create` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-enrollment:update` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-enrollment:delete` | ✅ | ❌ | ❌ | ❌ | ❌ |
-| `student-skill:read` | ✅ | ✅¹ | ✅² | ✅³ | ❌ |
-| `student-skill:create` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-skill:update` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-skill:delete` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-interest:read` | ✅ | ✅¹ | ✅² | ✅³ | ❌ |
-| `student-interest:create` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-interest:update` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `student-interest:delete` | ✅ | ❌ | ✅² | ❌ | ❌ |
-| `skill:read` | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `skill:create` | ✅⁴ | ❌ | ❌ | ❌ | ❌ |
-| `skill:update` | ✅⁴ | ❌ | ❌ | ❌ | ❌ |
-| `skill:delete` | ✅⁴ | ❌ | ❌ | ❌ | ❌ |
-| `training-program:read` | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `training-program:create` | ✅⁴ | ❌ | ❌ | ❌ | ❌ |
-| `training-program:update` | ✅⁴ | ❌ | ❌ | ❌ | ❌ |
-| `training-program:delete` | ✅⁴ | ❌ | ❌ | ❌ | ❌ |
-| `academic-year:read` | ✅ | ✅ | ✅ | ❌ | ❌ |
-| `academic-year:create` | ✅⁵ | ❌ | ❌ | ❌ | ❌ |
-| `academic-year:update` | ✅⁵ | ❌ | ❌ | ❌ | ❌ |
-| `academic-year:delete` | ✅⁵ | ❌ | ❌ | ❌ | ❌ |
-| `tutor-assignment:read` | ✅ | ❌ | ✅⁶ | ❌ | ❌ |
-| `tutor-assignment:create` | ✅ | ❌ | ❌ | ❌ | ❌ |
-| `tutor-assignment:update` | ✅ | ❌ | ❌ | ❌ | ❌ |
-| `tutor-assignment:delete` | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Permission | ADMIN | COORDINATOR | TEACHER | STUDENT |
+|------------|:-----:|:-----------:|:-------:|:-------:|
+| `student:read` | ✅ | ✅¹ | ✅² | ✅³ |
+| `student:create` | ✅ | ❌ | ✅² | ❌ |
+| `student:update` | ✅ | ❌ | ✅² | ❌ |
+| `student:delete` | ✅ | ❌ | ❌ | ❌ |
+| `student-enrollment:read` | ✅ | ✅¹ | ✅² | ✅³ |
+| `student-enrollment:create` | ✅ | ❌ | ✅² | ❌ |
+| `student-enrollment:update` | ✅ | ❌ | ✅² | ❌ |
+| `student-enrollment:delete` | ✅ | ❌ | ❌ | ❌ |
+| `student-skill:read` | ✅ | ✅¹ | ✅² | ✅³ |
+| `student-skill:create` | ✅ | ❌ | ✅² | ❌ |
+| `student-skill:update` | ✅ | ❌ | ✅² | ❌ |
+| `student-skill:delete` | ✅ | ❌ | ✅² | ❌ |
+| `student-interest:read` | ✅ | ✅¹ | ✅² | ✅³ |
+| `student-interest:create` | ✅ | ❌ | ✅² | ❌ |
+| `student-interest:update` | ✅ | ❌ | ✅² | ❌ |
+| `student-interest:delete` | ✅ | ❌ | ✅² | ❌ |
+| `skill:read` | ✅ | ✅ | ✅ | ❌ |
+| `skill:create` | ✅⁴ | ❌ | ❌ | ❌ |
+| `skill:update` | ✅⁴ | ❌ | ❌ | ❌ |
+| `skill:delete` | ✅⁴ | ❌ | ❌ | ❌ |
+| `training-program:read` | ✅ | ✅ | ✅ | ❌ |
+| `training-program:create` | ✅⁴ | ❌ | ❌ | ❌ |
+| `training-program:update` | ✅⁴ | ❌ | ❌ | ❌ |
+| `training-program:delete` | ✅⁴ | ❌ | ❌ | ❌ |
+| `academic-year:read` | ✅ | ✅ | ✅ | ❌ |
+| `academic-year:create` | ✅⁵ | ❌ | ❌ | ❌ |
+| `academic-year:update` | ✅⁵ | ❌ | ❌ | ❌ |
+| `academic-year:delete` | ✅⁵ | ❌ | ❌ | ❌ |
+| `tutor-assignment:read` | ✅ | ❌ | ✅⁶ | ❌ |
+| `tutor-assignment:create` | ✅ | ❌ | ❌ | ❌ |
+| `tutor-assignment:update` | ✅ | ❌ | ❌ | ❌ |
+| `tutor-assignment:delete` | ✅ | ❌ | ❌ | ❌ |
 
 ¹ Not stated in HU-04; deduced because the Directivo needs this data for the KPIs and filters in HU-12.
 
