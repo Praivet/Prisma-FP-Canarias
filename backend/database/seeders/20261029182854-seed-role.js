@@ -1,4 +1,4 @@
-"use strict";
+'use strict';
 
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
@@ -19,6 +19,10 @@ module.exports = {
       id: 4,
       name: 'STUDENT',
       description: 'Student who answers surveys'
+    },{
+      id: 5,
+      name: 'EXAMINER',
+      description: 'Examiner: studying for exams'
     }], {});
 
     // Synchronize PostgreSQL autoincrement
