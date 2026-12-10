@@ -3,23 +3,25 @@
 /** @type {import('sequelize-cli').Migration} */
 module.exports = {
   async up (queryInterface, Sequelize) {
-    /**
-     * Add seed commands here.
-     *
-     * Example:
-     * await queryInterface.bulkInsert('People', [{
-     *   name: 'John Doe',
-     *   isBetaMember: false
-     * }], {});
-    */
+    await queryInterface.bulkInsert('roles', [{
+      id: 5,
+      name: 'EXAMINER',
+      description: 'Examiner: studying for exams'
+    }], {});
+
+    // Synchronize PostgreSQL autoincrement
+    if (queryInterface.sequelize.getDialect() === "postgres") {
+      await queryInterface.sequelize.query(`
+            SELECT setval(
+              pg_get_serial_sequence('public.roles', 'id'),
+              COALESCE((SELECT MAX(id) FROM public.roles), 0) + 1,
+              false
+            );
+          `);
+    }
   },
 
-  async down (queryInterface, Sequelize) {
-    /**
-     * Add commands to revert seed here.
-     *
-     * Example:
-     * await queryInterface.bulkDelete('People', null, {});
-     */
+  async down(queryInterface, Sequelize) {
+    await queryInterface.bulkDelete('roles', { id: [5] });
   }
 };

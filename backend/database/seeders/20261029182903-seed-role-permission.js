@@ -516,10 +516,13 @@ module.exports = {
     },{
       role_id: 4,
       permission_id: 90
+    },{
+      role_id: 5,
+      permission_id: 25
     }], {});
   },
 
   async down(queryInterface, Sequelize) {
-    await queryInterface.bulkDelete('role_permissions', { role_id: [1, 2, 3, 4] });
+    await queryInterface.bulkDelete('role_permissions', { role_id: [1, 2, 3, 4, 5] });
   }
 };
