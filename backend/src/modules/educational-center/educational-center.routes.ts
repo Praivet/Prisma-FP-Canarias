@@ -1,16 +1,23 @@
 import { Router } from 'express';
 import { EducationalCenterController } from './educational-center.controller.js';
+import { bearerAuth } from '../../middlewares/bearer-auth-middleware.js';
+import { authorize } from '../rbac/authorize.middleware.js';
 
 const router = Router();
 
-router.get('/', EducationalCenterController.getAll);
+// Every route of this module needs a valid Bearer token.
+router.use(bearerAuth);
 
-router.get('/:id', EducationalCenterController.getById);
+// Each route also checks the permission of the user's roles (table role_permissions): 403 if missing.
 
-router.post('/', EducationalCenterController.create);
+router.get('/', authorize('educational-center:read'), EducationalCenterController.getAll);
 
-router.put('/:id', EducationalCenterController.update);
+router.get('/:id', authorize('educational-center:read'), EducationalCenterController.getById);
 
-router.delete('/:id', EducationalCenterController.delete);
+router.post('/', authorize('educational-center:create'), EducationalCenterController.create);
+
+router.put('/:id', authorize('educational-center:update'), EducationalCenterController.update);
+
+router.delete('/:id', authorize('educational-center:delete'), EducationalCenterController.delete);
 
 export default router;

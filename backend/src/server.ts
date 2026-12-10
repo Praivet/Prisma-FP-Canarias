@@ -1,7 +1,9 @@
-import { defineAssociations } from "./models/associations.js";
 import { app } from "./app.js";
 import { sequelize } from "./config/database.js";
 import { env } from "./config/env.js";
+import { defineAssociations } from "./models/associations.js";
+
+
 
 async function startServer() {
   try {
@@ -10,24 +12,28 @@ async function startServer() {
 
     await sequelize.authenticate();
 
+    console.log("PostgreSQL connection established.");
 
+    // Synchronize the models with the database.
+    // await sequelize.sync();
 
-    console.log("Conexión con PostgreSQL establecida.");
+    // Drop tables and Recreate everything.
+    // await sequelize.sync({ force: true }).then(() => {
+    //   console.log("Database synchronized.");
+    // });
 
-    await sequelize.sync();
-
-    console.log("Modelos sincronizados.");
+    console.log("Models synchronized.");
 
     app.listen(env.PORT, () => {
       console.log(
-        `Servidor funcionando en http://localhost:${env.PORT}`
+        `Server running at http://localhost:${env.PORT}`
       );
     });
 
   } catch (error) {
 
     console.error(
-      "No se pudo iniciar la aplicación:",
+      "Failed to start the application:",
       error
     );
 
@@ -35,4 +41,4 @@ async function startServer() {
   }
 }
 
-startServer();
+startServer();

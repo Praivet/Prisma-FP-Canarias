@@ -1,16 +1,23 @@
 import { Router } from 'express';
 import { ProfessionalFamilyController } from './professional-family.controller.js';
+import { bearerAuth } from '../../middlewares/bearer-auth-middleware.js';
+import { authorize } from '../rbac/authorize.middleware.js';
 
 const router = Router();
 
-router.get('/', ProfessionalFamilyController.getAll);
+// Every route of this module needs a valid Bearer token.
+router.use(bearerAuth);
 
-router.get('/:id', ProfessionalFamilyController.getById);
+// Each route also checks the permission of the user's roles (table role_permissions): 403 if missing.
 
-router.post('/', ProfessionalFamilyController.create);
+router.get('/', authorize('professional-family:read'), ProfessionalFamilyController.getAll);
 
-router.put('/:id', ProfessionalFamilyController.update);
+router.get('/:id', authorize('professional-family:read'), ProfessionalFamilyController.getById);
 
-router.delete('/:id', ProfessionalFamilyController.delete);
+router.post('/', authorize('professional-family:create'), ProfessionalFamilyController.create);
+
+router.put('/:id', authorize('professional-family:update'), ProfessionalFamilyController.update);
+
+router.delete('/:id', authorize('professional-family:delete'), ProfessionalFamilyController.delete);
 
 export default router;
