@@ -516,9 +516,6 @@ module.exports = {
     },{
       role_id: 4,
       permission_id: 90
-    },{
-      role_id: 5,
-      permission_id: 25
     }], {});
   },
 
