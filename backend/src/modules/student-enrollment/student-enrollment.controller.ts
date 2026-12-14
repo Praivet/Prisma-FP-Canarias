@@ -104,16 +104,6 @@ export class StudentEnrollmentController {
   }
 
 
-  // CONSULTA Q12: GET /api/student-enrollments/with-notes -> sin parámetros.
-  static async getAllWithNotes(req: Request, res: Response, next: NextFunction) {
-    try {
-      res.json(await StudentEnrollmentService.findAllWithNotes());
-    } catch (error) {
-      next(error);
-    }
-  }
-
-
   // CONSULTA Q6: GET /api/student-enrollments/before/:date -> p. ej. /before/2025-09-10
   static async getAllBefore(req: Request, res: Response, next: NextFunction) {
     try {

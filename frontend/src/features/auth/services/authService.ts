@@ -15,11 +15,37 @@ function keepSession(result: AuthResponse) {
     }
     saveSession({
         token: result.token,
+        userId: result.user.id,
         email: result.user.email,
+        firstName: result.user.firstName,
+        lastName: result.user.lastName,
         roles: result.user.roles,
         expiresAt: Date.now() + result.expiresIn * 1000,
     })
     return result
+}
+
+// Password recovery (A1–A6). The backend has NO endpoints for this yet:
+// POST /auth/forgot-password { email } and POST /auth/reset-password { token, password } are the expected contract.
+export const ENDPOINT_PENDIENTE = 'La recuperación de contraseña aún no está disponible: falta el endpoint en el backend.'
+
+async function recuperacion(endpoint: string, body: object) {
+    try {
+        await apiFetch<void>(endpoint, { method: 'POST', body: JSON.stringify(body) })
+    } catch (err) {
+        // The backend answers 404 "Ruta no encontrada" while the route does not exist.
+        if (err instanceof Error && (err.message === 'Ruta no encontrada' || err.message.includes('404'))) throw new Error(ENDPOINT_PENDIENTE)
+        throw err
+    }
+}
+
+export const recuperacionService = {
+    solicitar(email: string) {
+        return recuperacion('/auth/forgot-password', { email })
+    },
+    restablecer(token: string, password: string) {
+        return recuperacion('/auth/reset-password', { token, password })
+    },
 }
 
 export const authService = {

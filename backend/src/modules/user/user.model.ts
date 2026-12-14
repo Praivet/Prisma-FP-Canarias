@@ -21,6 +21,12 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
   declare updatedAt: CreationOptional<Date>;
 
     declare roles?: Role[];
+
+  // res.json() calls toJSON: the hash never leaves the API, but login can still read user.passwordHash.
+  toJSON() {
+    const { passwordHash: _passwordHash, ...user } = this.get();
+    return user;
+  }
 }
 
 User.init(

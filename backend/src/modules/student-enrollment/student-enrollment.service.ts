@@ -107,17 +107,6 @@ export class StudentEnrollmentService {
   }
 
 
-  // CONSULTA Q12: [Op.ne] null = "que tenga valor" (no vacío). Con include de Student para ver de quién es.
-  // SQL: ... WHERE notes IS NOT NULL
-  static async findAllWithNotes() {
-    return StudentEnrollment.findAll({
-      where: { notes: { [Op.ne]: null } },
-      include: [{ model: Student, as: "student", attributes: ["firstName", "lastName"] }],
-      order: [["id", "ASC"]],
-    });
-  }
-
-
   static async create(data: {
     studentId: number;
     programId: number;
@@ -125,7 +114,6 @@ export class StudentEnrollmentService {
     enrollmentDate?: Date;
     graduationDate?: Date | null;
     status?: string;
-    notes?: string | null;
   }) {
     return StudentEnrollment.create(data);
   }
@@ -141,7 +129,6 @@ export class StudentEnrollmentService {
       enrollmentDate: Date;
       graduationDate: Date | null;
       status: string;
-      notes: string | null;
     }>
   ) {
     return studentEnrollment.update(data);
