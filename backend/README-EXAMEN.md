@@ -151,3 +151,14 @@ await queryInterface.addColumn('TABLA_HIJA', 'TABLA_PADRE_SINGULAR_id', {
 
 // En el down (antes del dropTable de la tabla padre):
 await queryInterface.removeColumn('TABLA_HIJA', 'TABLA_PADRE_SINGULAR_id');
+
+---
+
+
+async up (queryInterface, Sequelize) {
+  const now = new Date();
+
+  await queryInterface.bulkInsert('exam_resources', [
+    { name: 'Recurso A', state: 'ACTIV', created_at: now, updated_at: now },
+  ], {});
+},
