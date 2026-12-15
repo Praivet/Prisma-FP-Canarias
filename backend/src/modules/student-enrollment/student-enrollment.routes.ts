@@ -23,8 +23,6 @@ router.get("/status/:status", authorize("student-enrollment:read"), StudentEnrol
 
 router.get("/between/:from/:to", authorize("student-enrollment:read"), StudentEnrollmentController.getAllBetween);
 
-router.get("/with-notes", authorize("student-enrollment:read"), StudentEnrollmentController.getAllWithNotes);
-
 router.get("/eagerly/academic-year/:academicYearName", authorize("student-enrollment:read"), StudentEnrollmentController.getAllEagerlyByAcademicYearName);
 
 router.get("/student/:studentId", authorize("student-enrollment:read"), StudentEnrollmentController.getByStudentId);

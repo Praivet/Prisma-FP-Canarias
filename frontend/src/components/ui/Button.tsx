@@ -1,17 +1,22 @@
 import type { ButtonHTMLAttributes } from 'react'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-    variant?: 'primary' | 'secondary' | 'danger'
+    variant?: 'primary' | 'secondary' | 'danger' | 'onDark' | 'ghostOnDark'
 }
 
+// Variants of the Figma "Button" component. OnDark and GhostOnDark go on dark cards or the header.
 const variants = {
-    primary: 'bg-blue-600 hover:bg-blue-700 text-white',
-    secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-800',
-    danger: 'bg-red-600 hover:bg-red-700 text-white',
+    primary: 'bg-verde text-white',
+    secondary: 'border border-verde-borde bg-white text-verde-oscuro',
+    danger: 'border border-peligro-borde bg-white text-peligro',
+    onDark: 'bg-verde-lima text-verde-oscuro',
+    ghostOnDark: 'border border-white/50 text-white',
 }
+
+const base = 'flex h-11 items-center justify-center rounded-lg px-[18px] text-sm font-semibold whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60'
 
 function Button({ variant = 'primary', className = '', children, ...props }: ButtonProps) {
-    const combined = `${variants[variant] || ''} ${className}`.trim()
+    const combined = `${base} ${variants[variant] || ''} ${className}`.trim()
 
     return (
         <button className={combined} {...props}>

@@ -14,7 +14,7 @@ describe('Button', () => {
 
   it('applies the danger variant from Button', () => {
     render(<Button variant="danger">Delete</Button>)
-    expect(screen.getByRole('button')).toHaveClass('bg-red-600')
+    expect(screen.getByRole('button')).toHaveClass('text-peligro')
   })
 })
 

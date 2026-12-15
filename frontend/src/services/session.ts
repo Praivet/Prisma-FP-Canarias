@@ -3,9 +3,18 @@
 const KEY = 'prisma-fp-session'
 export const SESSION_EVENT = 'prisma-fp-session-change'
 
+// Initials for the avatar: first letters of name and surname, or of the email when there is no name.
+export function iniciales({ firstName, lastName, email }: Session) {
+    const letras = `${firstName?.[0] ?? ''}${lastName?.[0] ?? ''}`
+    return (letras || email[0]).toUpperCase()
+}
+
 export interface Session {
     token: string
+    userId: number
     email: string
+    firstName: string
+    lastName: string
     roles: string[]
     expiresAt: number // ms since 1970, when the token stops being valid
 }
