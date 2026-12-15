@@ -120,3 +120,17 @@ Para deshacer todo a mano, el orden es **primero seeders y luego migraciones**: 
 | `GET /tutor-assignments/eagerly/tutor-email/:email` | `TutorAssignmentService.findAllByTutorEmail` | **Q16** `where` en un `include` con alias propio (`tutor`) |
 
 Las consultas que ya tenías antes siguen ahí: `/students/search/:lastNameSearch` (`Op.like`), `/students/eagerly/skill/:skillName` (N:M con `through.attributes`) y `/student-enrollments/eagerly/academic-year/:academicYearName`.
+
+
+
+----
+
+
+//La FK en la tabla que YA existe -> addColumn (allowNull: true porque ya hay permisos sin recurso).
+    await queryInterface.addColumn('permissions', 'exam_resource_id', {
+      type: Sequelize.INTEGER,
+      allowNull: true,
+      references: { model: 'exam_resources', key: 'id' },
+      onUpdate: 'CASCADE',
+      onDelete: 'SET NULL',
+    });
