@@ -134,3 +134,20 @@ Las consultas que ya tenías antes siguen ahí: `/students/search/:lastNameSearc
       onUpdate: 'CASCADE',
       onDelete: 'SET NULL',
     });
+
+
+-----
+
+
+// FK nueva en una tabla que YA existe -> addColumn.
+// allowNull: true porque las filas que ya hay no tienen valor para esta FK.
+await queryInterface.addColumn('TABLA_HIJA', 'TABLA_PADRE_SINGULAR_id', {
+  type: Sequelize.INTEGER,
+  allowNull: true,
+  references: { model: 'TABLA_PADRE', key: 'id' },
+  onUpdate: 'CASCADE',
+  onDelete: 'SET NULL',
+});
+
+// En el down (antes del dropTable de la tabla padre):
+await queryInterface.removeColumn('TABLA_HIJA', 'TABLA_PADRE_SINGULAR_id');
